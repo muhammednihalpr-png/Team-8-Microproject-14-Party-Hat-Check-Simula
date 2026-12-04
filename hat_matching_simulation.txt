@@ -1,0 +1,38 @@
+import random
+
+n = int(input("Enter number of students: "))
+trials = int(input("Enter number of trials: "))
+
+if n <= 0 or trials <= 0:
+    print("Invalid input")
+
+else:
+    total = 0
+    success = 0
+
+    hats = []
+
+    for i in range(1, n + 1):
+        hats.append(i)
+
+    for i in range(trials):
+
+        returned = hats.copy()
+        random.shuffle(returned)
+
+        count = 0
+
+        for j in range(n):
+            if hats[j] == returned[j]:
+                count = count + 1
+
+        total = total + count
+
+        if count > 0:
+            success = success + 1
+
+    average = total / trials
+    percentage = (success / trials) * 100
+
+    print("Average matches:", average)
+    print("Success percentage:", percentage)
